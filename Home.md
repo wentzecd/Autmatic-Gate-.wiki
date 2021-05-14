@@ -1,0 +1,13 @@
+Welcome to the Automatic-Gate- wiki!
+
+This is an intro embedded system project, that simulates a gate/door latch that can be controlled by several means. There is a keypad, which can be used to either change the settings or simply open the latch, the keypad would be located within the space that the latch is restricting, so only someone inside that space could change settings. There is additionally a simple push button that can be used which is the method someone already within the space the latch is restricting might use to exit that space, if they're not near the keypad. To open the latch if you are not already it the space it is securing, there are two means to enter. One is a fingerprint scanner, the other is an IR remote and sensor system, which would be convenient for a person in a vehicle, so they wouldn't have to exit that vehicle to use the fingerprint scanner.
+
+This project did not go as planned in many ways. I had originally intended to Utilize a stepper motor to control a small arm, which would simulate a gate opening and closing. I had an issue with my stepper motor malfunctioning and not enough time to have a new one delivered. Luckily I had a solenoid door latch that served a similar purpose. It is much less complex in terms of its actual function and the coding behind it, but it serves the purpose. The main uno board (which is the elegoo in my video demonstration was programmed using c-programming and compiled via AVR-GCC. It controls the LCD, the keypad, as well as the solenoid latch itself. The Button is powered by this board as well, though it really wouldn't have mattered which board I used to power the button. Finally the Elegoo board is programmed to fire pin 9 HIGH when a high signal is received on the PD6 interrupt (UNO pin 6). All of the modes od opening the latch (except for the keypad) are wired to hit a single node that ultimately is directed to the elegoo pin 6. This made for more simplistic coding and saved some ports on the board rather than giving each device it's own input pin. 
+
+The Secondary board (Arduino Uno Rev3 board in my video) is doing much less. It has the fingerprint scanner and IR sensor wired to it. The Fingerprint sensor use digital pins 2 and 3, while the IR sensor uses digital pin 11. And pin 9 is written as HIGH whenever a fingerprint match is detected or teh IR sensor picks up a signal. Pin 9 on this board is wired to the node that directs to PD6 on the elegoo board. I also used a wire to ground the 2 boards together. Here is a link to the Youtube video of the system in action: 
+I've included a wiring schematic here to show the details of how the system was wired:
+
+
+
+
+
